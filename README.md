@@ -202,4 +202,3 @@ npx mcporter call search_decisions sujet=طلاق chamber_id=1 --allow-http --ht
 
 The app is containerized and runs on port 8000 internally, mapped to host port 5091.
 
-To expose publicly, add a Cloudflare Tunnel hostname pointing `juris.omarbenaidy.com` → `http://localhost:5091`.
