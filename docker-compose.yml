@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  api:
+    build: .
+    ports:
+      - "5091:8000"
+    volumes:
+      - /mnt/data/juriscassation:/data
+    environment:
+      - JURIS_DB=/data/decisions.db
+      - JURIS_PDF_CACHE=/data/pdfs
+      - JURIS_CONCURRENCY=3
+      - JURIS_DELAY=0.5
+    restart: unless-stopped
+
+  mcp:
+    build: .
+    command: python mcp_server.py
+    ports:
+      - "5098:5098"
+    volumes:
+      - /mnt/data/juriscassation:/data
+    environment:
+      - JURIS_API_BASE=http://api:8000
+      - JURIS_DB=/data/decisions.db
+      - JURIS_PDF_CACHE=/data/pdfs
+    depends_on:
+      - api
+    restart: unless-stopped
